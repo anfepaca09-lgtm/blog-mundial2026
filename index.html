@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundial Hub Profesional - Edición 2026 e Histórico</title>
+    <style>
+        :root {
+            --bg-principal: #f4f7f6;
+            --texto-color: #2c3e50;
+            --color-acento: #006644;
+            --header-bg: linear-gradient(135deg, #006644, #002366);
+        }
+
+        /* Ambientaciones Dinámicas cambiables por el paso del torneo */
+        body.fase-grupos { --bg-principal: #f9fbf9; --color-acento: #006644; --header-bg: linear-gradient(135deg, #006644, #c8102e, #002366); }
+        body.fase-eliminatorias { --bg-principal: #f0f4f8; --color-acento: #ff4500; --header-bg: linear-gradient(135deg, #1e3c72, #2a5298); }
+        body.fase-final { --bg-principal: #fffdf0; --color-acento: #d4af37; --header-bg: linear-gradient(135deg, #000000, #d4af37); }
+
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: var(--bg-principal); color: var(--texto-color); margin: 0; transition: all 0.4s ease; padding-bottom: 50px; }
+        header { background: var(--header-bg); color: white; padding: 3rem 1rem; text-align: center; }
+        
+        /* Barra de Navegación */
+        nav { display: flex; justify-content: center; background: #111; overflow-x: auto; sticky: top; position: sticky; top: 0; z-index: 100; }
+        nav button { background: none; border: none; color: #bbb; padding: 1.2rem 1.5rem; font-size: 0.95rem; font-weight: bold; cursor: pointer; transition: 0.3s; white-space: nowrap; }
+        nav button:hover, nav button.active { color: white; background: var(--color-acento); }
+
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* Diseño de Tarjetas del Blog */
+        .grid-main { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; }
+        @media (max-width: 900px) { .grid-main { grid-template-columns: 1fr; } }
+        
+        .card { background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); border-top: 5px solid var(--color-acento); margin-bottom: 1.5rem; }
+        .post-meta { font-size: 0.85rem; color: #7f8c8d; margin-bottom: 0.5rem; font-weight: 600; }
+        
+        /* Tablas de Resultados Estadísticos */
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; margin-bottom: 1rem; }
+        th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        th { background-color: #f8fafc; color: #475569; font-weight: bold; }
+        tr:hover { background-color: #f1f5f9; }
+        
+        .badge { background: #e2e8f0; color: #334155; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.8rem; font-weight: bold; }
+        .badge.live { background: #ef4444; color: white; }
+        .badge.final { background: #10b981; color: white; }
+
+        .flex-resultados { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        @media (max-width: 768px) { .flex-resultados { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body class="fase-eliminatorias">
+
+    <!-- Simulador de Estado o Época del Campeonato -->
+    <div style="background: #222; color: #fff; padding: 0.6rem; text-align: center; font-size: 0.85rem; border-bottom: 1px solid #444;">
+        <span>Visualización de la Interfaz (Ambientación Dinámica del Torneo):</span>
+        <button style="margin-left:10px;" onclick="document.body.className='fase-grupos'">Fase Grupos</button>
+        <button onclick="document.body.className='fase-eliminatorias'">Fases Eliminatorias</button>
+        <button onclick="document.body.className='fase-final'">Gran Final (Oro/Negro)</button>
+    </div>
+
+    <header>
+        <h1>Mundial Fútbol Digital Hub</h1>
+        <p>Estadísticas del 2026 al Minuto, Archivos Históricos de Leyenda y Datos Insólitos</p>
+    </header>
+
+    <!-- Menú del Blog Ampliado -->
+    <nav>
+        <button class="active" onclick="switchTab(event, 'tab-resultados')">Resultados 2026</button>
+        <button onclick="switchTab(event, 'tab-goleadores')">Goleadores (Bota de Oro)</button>
+        <button onclick="switchTab(event, 'tab-historia')">Ediciones Anteriores</button>
+        <button onclick="switchTab(event, 'tab-curiosidades')">Datos Curiosos</button>
+    </nav>
+
+    <div class="container">
+        
+        <!-- PESTAÑA 1: RESULTADOS 2026 COMPLETOS -->
+        <div id="tab-resultados" class="tab-content active">
+            <div class="card">
+                <h2>Seguimiento Completo de Eliminatorias Directas e Historial 2026</h2>
+                <p>Usa los submódulos de abajo para auditar el desempeño de las selecciones a lo largo del torneo norteamericano.</p>
+            </div>
+
+            <div class="flex-resultados">
+                <!-- COLUMNA: OCTAVOS Y PRÓXIMOS PARTIDOS -->
+                <div>
+                    <div class="card">
+                        <h3><span class="badge live">En Vivo / Recientes</span> Octavos de Final</h3>
+                        <table>
+                            <thead><tr><th>Partido</th><th>Resultado</th><th>Estado</th></tr></thead>
+                            <tbody>
+                                <tr><td>Portugal vs España</td><td><strong>0 - 1</strong></td><td><span class="badge final">FT</span></td></tr>
+                                <tr><td>México vs Inglaterra</td><td><strong>2 - 3</strong></td><td><span class="badge final">FT</span></td></tr>
+                                <tr><td>Brasil vs Noruega</td><td><strong>1 - 2</strong></td><td><span class="badge final">FT</span></td></tr>
+                                <tr><td>Canadá vs Marruecos</td><td><strong>0 - 3</strong></td><td><span class="badge final">FT</span></td></tr>
+                                <tr><td>Paraguay vs Francia</td><td><strong>0 - 1</strong></td><td><span class="badge final">FT</span></td></tr>
+                                <tr><td>Estados Unidos vs Bélgica</td><td>-- : --</td><td>7 de Julio</td></tr>
+                                <tr><td>Argentina vs Egipto</td><td>-- : --</td><td>7 de Julio</td></tr>
+                                <tr><td>Suiza vs Colombia</td><td>-- : --</td><td>8 de Julio</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="card">
+                        <h3><span class="badge">Próxima Ronda</span> Cuartos de Final Programados</h3>
+                        <ul>
+                            <li><strong>Francia vs Marruecos</strong> — 10 de Julio</li>
+                            <li><strong>Noruega vs Inglaterra</strong> — 12 de Julio</li>
+                            <li><strong>Ganador (Portugal/España) vs Ganador (EE.UU./Bélgica)</strong> — 11 de Julio</li>
+                            <li><strong>Ganador (Arg/Egi) vs Ganador (Suiza/Col)</strong> — 12 de Julio</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- COLUMNA: DIECISEISAVOS Y DESTACADOS DE GRUPOS -->
+                <div>
+                    <div class="card">
+                        <h3><span class="badge">Archivo</span> Ronda de Dieciseisavos (Ronda de 32)</h3>
+                        <p style="font-size: 0.9rem; color:#666;">Llaves de eliminación directa más destacadas de la fase previa:</p>
+                        <table style="font-size: 0.9rem;">
+                            <thead><tr><th>Llave</th><th>Resultado</th></tr></thead>
+                            <tbody>
+                                <tr><td>Alemania vs Paraguay</td><td><strong>1 - 1</strong> (3-4 Penales)</td></tr>
+                                <tr><td>Bélgica vs Senegal</td><td><strong>3 - 2</strong> (Tiempo Extra)</td></tr>
+                                <tr><td>Argentina vs Cabo Verde</td><td><strong>3 - 2</strong> (Tiempo Extra)</td></tr>
+                                <tr><td>Australia vs Egipto</td><td><strong>1 - 1</strong> (2-4 Penales)</td></tr>
+                                <tr><td>Francia vs Suecia</td><td><strong>3 - 0</strong></td></tr>
+                                <tr><td>Estados Unidos vs Bosnia</td><td><strong>2 - 0</strong></td></tr>
+                                <tr><td>Colombia vs Ghana</td><td><strong>1 - 0</strong></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="card">
+                        <h3><span class="badge">Fase de Grupos</span> Goleadas Memorables</h3>
+                        <p style="font-size:0.9rem;">Partidos históricos de la ronda inicial de 48 selecciones:</p>
+                        <ul style="font-size:0.9rem; padding-left:20px;">
+                            <li><strong>Alemania 7 - 1 Curazao</strong> (Grupo E)</li>
+                            <li><strong>Canadá 6 - 0 Catar</strong> (Grupo B)</li>
+                            <li><strong>Bélgica 5 - 1 Nueva Zelanda</strong> (Grupo G)</li>
+                            <li><strong>España 4 - 0 Arabia Saudita</strong> (Grupo H)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PESTAÑA 2: TABLA DE GOLEADORES AMPLIADA -->
+        <div id="tab-goleadores" class="tab-content">
+            <div class="card">
+                <h2>Tabla de Goleadores — Bota de Oro 2026</h2>
+                <p>Estadísticas en tiempo real de los máximos artilleros del campeonato mundial actual.</p>
+                <table>
+                    <thead>
+                        <tr><th>Posición</th><th>Jugador</th><th>Selección Nacional</th><th>Goles Marcados</th><th>Partidos Jugados</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>1</strong></td><td>Lionel Messi</td><td>🇦🇷 Argentina</td><td><strong>7</strong></td><td>4</td></tr>
+                        <tr><td><strong>2</strong></td><td>Kylian Mbappé</td><td>🇫🇷 Francia</td><td><strong>7</strong></td><td>5</td></tr>
+                        <tr><td><strong>3</strong></td><td>Erling Haaland</td><td>🇳🇴 Noruega</td><td><strong>7</strong></td><td>5</td></tr>
+                        <tr><td><strong>4</strong></td><td>Harry Kane</td><td>🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inglaterra</td><td><strong>6</strong></td><td>5</td></tr>
+                        <tr><td><strong>5</strong></td><td>Jude Bellingham</td><td>🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inglaterra</td><td><strong>4</strong></td><td>5</td></tr>
+                    </tbody>
+                </table>
+                <p style="font-size: 0.85rem; color: #7f8c8d; margin-top: 10px;">* Nota: En caso de empate en goles al término del torneo, el criterio de desempate de la FIFA considera la cantidad de asistencias dadas y menos minutos jugados.</p>
+            </div>
+        </div>
+
+        <!-- PESTAÑA 3: EDICIONES ANTERIORES -->
+        <div id="tab-historia" class="tab-content">
+            <div class="card">
+                <h2>El Historial de las Copas Mundiales de la FIFA</h2>
+                <p>Un recorrido completo por los hitos y resultados de las finales que forjaron la leyenda del fútbol.</p>
+                <table>
+                    <thead>
+                        <tr><th>Año</th><th>Sede Organizadora</th><th>Campeón</th><th>Subcampeón</th><th>Resultado Final</th><th>Hito del Torneo</th></tr>
+                    </thead>
+                    <tbody id="tabla-historica-completa">
+                        <!-- Datos inyectados vía JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- PESTAÑA 4: DATOS CURIOSOS -->
+        <div id="tab-curiosidades" class="tab-content">
+            <div id="contenedor-curiosidades-completo" class="grid-main" style="grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));">
+                <!-- Tarjetas de curiosidades inyectadas por JS -->
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Sistema de navegación modular
+        function switchTab(evt, tabId) {
+            const contents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < contents.length; i++) contents[i].className = 'tab-content';
+            
+            const buttons = document.querySelectorAll('nav button');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabId).className = 'tab-content active';
+            evt.currentTarget.classList.add('active');
+        }
+
+        // Datos del Archivo Histórico para alimentar las secciones
+        const baseEdiciones = [
+            {year: 1930, sede: "Uruguay", camp: "Uruguay", sub: "Argentina", res: "4 - 2", hito: "Se disputó sin fase clasificatoria previa; primer gol anotado por el francés Lucien Laurent."},
+            {year: 1950, sede: "Brasil", camp: "Uruguay", sub: "Brasil", res: "2 - 1", hito: "El legendario 'Maracanazo'. Oficialmente el partido con mayor asistencia en la historia."},
+            {year: 1974, sede: "Alemania Occidental", camp: "Alemania Fed.", sub: "Países Bajos", res: "2 - 1", hito: "Nacimiento de la 'Naranja Mecánica' de Johan Cruyff y estreno del trofeo actual de la FIFA."},
+            {year: 1986, sede: "México", camp: "Argentina", sub: "Alemania Fed.", res: "3 - 2", hito: "La Copa de Diego Armando Maradona, firmando 'El Gol del Siglo' ante Inglaterra."},
+            {year: 1994, sede: "Estados Unidos", camp: "Brasil", sub: "Italia", res: "0 - 0 (3-2 p.)", hito: "Primera final de la historia definida en tanda de penales tras el recordado fallo de Roberto Baggio."},
+            {year: 2010, sede: "Sudáfrica", camp: "España", sub: "Países Bajos", res: "1 - 0 (t.s.)", hito: "Primer mundial en el continente africano; la consagración del 'Tiki-Taka' con el gol de Iniesta."},
+            {year: 2014, sede: "Brasil", camp: "Alemania", sub: "Argentina", res: "1 - 0 (t.s.)", hito: "Incluyó el histórico e increíble 7-1 infligido por Alemania a los locales en semifinales."},
+            {year: 2022, sede: "Catar", camp: "Argentina", sub: "Francia", res: "3 - 3 (4-2 p.)", hito: "Consagración absoluta de Lionel Messi en lo que expertos catalogan como la mejor final jamás jugada."}
+        ];
+
+        const baseCuriosidades = [
+            {titulo: "El insólito caso de Luis Monti", detalle: "Es el único futbolista que ha jugado dos finales del mundo con dos banderas distintas: en 1930 para Argentina (subcampeón) y en 1934 para Italia (campeón)."},
+            {titulo: "La mayor goleada registrada", detalle: "Ocurrió en España 1982, cuando Hungría aplastó 10-1 a El Salvador en la fase de grupos. A pesar de eso, Hungría no superó la ronda."},
+            {titulo: "El gol de vestuario más veloz", detalle: "El turco Hakan Şükür batió las redes a los 10.8 segundos de juego contra Corea del Sur por el tercer puesto del Mundial 2002."},
+            {titulo: "La Batalla de Núremberg", detalle: "En Alemania 2006, el cruce de Portugal vs Países Bajos rompió los récords disciplinarios de la FIFA tras registrarse 16 tarjetas amarillas y 4 expulsiones rojas."}
+        ];
+
+        // Carga e inyección automatizada de los arreglos de datos en el HTML
+        window.onload = function() {
+            const tabla = document.getElementById('tabla-historica-completa');
+            baseEdiciones.forEach(ed => {
+                tabla.innerHTML += `<tr>
+                    <td><strong>${ed.year}</strong></td>
+                    <td>${ed.sede}</td>
+                    <td>🏆 ${ed.camp}</td>
+                    <td>${ed.sub}</td>
+                    <td><code>${ed.res}</code></td>
+                    <td><em>${ed.hito}</em></td>
+                </tr>`;
+            });
+
+            const contenedorCuriosas = document.getElementById('contenedor-curiosidades-completo');
+            baseCuriosidades.forEach(cur => {
+                contenedorCuriosas.innerHTML += `<div class="card">
+                    <div class="post-meta">¿Sabías que...?</div>
+                    <h3>💡 ${cur.titulo}</h3>
+                    <p>${cur.detalle}</p>
+                </div>`;
+            });
+        };
+    </script>
+</body>
+</html>
